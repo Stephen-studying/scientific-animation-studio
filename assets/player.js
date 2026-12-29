@@ -121,7 +121,9 @@
         wrapper.setAttribute('opacity',current>=m.start && current<m.end ? String(Math.max(0,edge*entry)):'0');
       }
     }
-    const cue=spec.cues.find(c=>current>=c.start && current<c.end) || (current===spec.duration ? spec.cues.at(-1) : null);
+    // Include the last instant only for a cue that actually reaches it.
+    const cue=spec.cues.find(c=>current>=c.start &&
+      (current<c.end || (current===spec.duration && c.end===spec.duration)));
     const mobileCaption=document.getElementById('mobileCaption');
     if(mobileCaption.textContent!==(cue?.text || '')) mobileCaption.textContent=cue?.text || '';
     caption.replaceChildren();

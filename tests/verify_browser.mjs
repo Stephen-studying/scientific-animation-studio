@@ -70,6 +70,23 @@ try {
   await page.screenshot({path:path.join(path.dirname(output),'mobile-preview.png'),fullPage:true});
   report.checks.push('390px_mobile_no_horizontal_overflow');
   report.checks.push('mobile_readable_caption_and_zoom');
+  const ending=await page.evaluate(()=>{
+    const api=window.ScientificAnimation;
+    const saved=api.spec.cues;
+    const at=t=>{api.renderAt(t);return document.getElementById('mobileCaption').textContent;};
+    try {
+      const end=api.spec.duration;
+      api.spec.cues=[{start:0,end:end/2,text:'early'}];
+      const result=[at(0),at(end/2),at(end)];
+      api.spec.cues.push({start:end/2,end,text:'final'});
+      return [...result,at(end/2),at(end)];
+    } finally {
+      api.spec.cues=saved;
+      api.renderAt(0);
+    }
+  });
+  assert.deepEqual(ending,['early','','','final','final']);
+  report.checks.push('caption_gap_and_exact_end');
   const escaped=fs.readFileSync(path.resolve(args.html),'utf8').replace(/(<script id="animation-data" type="application\/json">)([\s\S]*?)(<\/script>)/,
     (_,begin,data,end)=>{const spec=JSON.parse(data);spec.elements.find(e=>e.type==='text').text='</script><script>window.injected=true</script>';return begin+JSON.stringify(spec).replaceAll('<','\\u003c')+end;});
   await page.setContent(escaped,{waitUntil:'load'});

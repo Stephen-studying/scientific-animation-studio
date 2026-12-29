@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import zipfile
 
-EXCLUDED={'.git','.runtime','__pycache__','node_modules','output','.pytest_cache'}
+EXCLUDED={'dist','.git','.runtime','__pycache__','node_modules','output','.pytest_cache'}
 
 def package(root,output):
     root=Path(root).resolve();output=Path(output).resolve()

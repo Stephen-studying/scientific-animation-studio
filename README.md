@@ -6,7 +6,7 @@
 
 ## 安装到 Codex
 
-下载 ZIP 并解压，将完整 `scientific-animation-studio` 文件夹放入你的 Codex skills 目录：
+下载 [v1.0.1 安装包](dist/scientific-animation-studio-v1.0.1.zip) 并解压，将完整 `scientific-animation-studio` 文件夹放入你的 Codex skills 目录：
 
 - Windows：`%USERPROFILE%\.codex\skills\`
 - macOS / Linux：`~/.codex/skills/`
